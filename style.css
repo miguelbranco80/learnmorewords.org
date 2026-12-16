@@ -213,3 +213,10 @@ body:has(dialog[open]){overflow:hidden}
  footer .byline>a:not(.follow){grid-column:2;grid-row:2;justify-self:end}
  footer #top{grid-column:2;grid-row:1}
 }
+
+.lore-links{display:flex;gap:12px;margin:21px 0 24px;flex-wrap:wrap}
+.lore-links a{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 0 auto;background:var(--yellow);border:var(--line);box-shadow:2px 2px var(--ink);border-radius:9px;font-weight:800;text-decoration:none;min-height:46px;padding:8px 12px}
+.lore-links a:first-child{background:white}
+.lore-links a:hover{background:var(--ink);color:white}
+.lore-links strong{font-size:1.25rem}
+@media(max-width:580px){.lore-links{flex-direction:column;gap:10px}}

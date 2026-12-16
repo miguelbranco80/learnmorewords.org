@@ -141,7 +141,18 @@ results.onclick=e=>{
 };
 $('#top').onclick=()=>scrollTo(0,0);
 $('#lore').onclick=()=>{
- stop();$('#inside').innerHTML='<div class="bar"><img src="'+$('.credit img').src+'" width="74" class="portrait" alt="@poteto"><button class="close" aria-label="Close">'+ic('close')+'</button></div><h2 id="title">The dictionary incident</h2><p><a target="_blank" rel="noopener" href="https://x.com/poteto/status/2132279637657235527">@poteto told xQc to “learn more words.”</a> The idea was to name the thing you want your AI to build.</p><p>Then <a target="_blank" rel="noopener" href="https://x.com/drahirt/status/2133098505447305675">xQc opened a graphics glossary</a> and read it to the computer like a priest performing an exorcism. He got a very nice office.</p><p>Tap a word to copy it, the speaker to hear it, or the bookmark to build your own list.</p><p><b>Dinosaur mode</b> explains things. The voices are synthetic. The other jokes are ours.</p>';
+ stop();
+ $('#inside').innerHTML=`
+  <div class="bar"><img src="${$('.credit img').src}" width="74" class="portrait" alt="@poteto"><button class="close" aria-label="Close">${ic('close')}</button></div>
+  <h2 id="title">The dictionary incident</h2>
+  <p>@poteto told xQc to “learn more words.” The idea was to name the thing you want your AI to build.</p>
+  <p>Then xQc opened a graphics glossary and read it to the computer like a priest performing an exorcism. He got a very nice office.</p>
+  <div class="lore-links">
+   <a href="https://x.com/poteto/status/2132279637657235527" target="_blank" rel="noopener noreferrer"><strong aria-hidden="true">𝕏</strong> @poteto’s original tweet</a>
+   <a href="https://x.com/drahirt/status/2133098505447305675" target="_blank" rel="noopener noreferrer">${ic('play')} Watch the xQc clip</a>
+  </div>
+  <p>Tap a word to copy it, the speaker to hear it, or the bookmark to build your own list.</p>
+  <p><b>Dinosaur mode</b> explains things. The voices are synthetic. The other jokes are ours.</p>`;
  modal.showModal();$('.close').onclick=()=>modal.close()
 };
 modal.onclick=e=>{if(e.target===modal)modal.close()};
