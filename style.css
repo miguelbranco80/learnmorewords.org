@@ -220,3 +220,31 @@ body:has(dialog[open]){overflow:hidden}
 .lore-links a:hover{background:var(--ink);color:white}
 .lore-links strong{font-size:1.25rem}
 @media(max-width:580px){.lore-links{flex-direction:column;gap:10px}}
+
+#topic{font:800 .93rem/1.25 DM,Arial,sans-serif;min-width:0;width:185px;color:var(--ink);background-color:#fffdf7;border:var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;text-overflow:ellipsis}
+#topic:hover{background-color:var(--yellow)}
+#scope{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 14px;padding:8px 12px;background:#fff1b5;border:var(--line);border-radius:8px}
+#clearTopic{white-space:nowrap;text-decoration:underline}
+.aka{color:#705444;font-size:.84rem;font-weight:750;margin-top:6px;line-height:1.18;overflow-wrap:anywhere}
+.big .aka{font-size:1.04rem}
+#inside p a{color:inherit;font-weight:800}
+@media(min-width:851px) and (max-width:1120px){
+ #tools{gap:10px}#topic{width:142px;font-size:.84rem}
+ .controls{gap:9px}
+}
+@media(min-width:851px) and (max-width:990px){
+ #topic{width:122px;font-size:.76rem}
+ #tools button{font-size:.82rem;gap:3px}#tools svg{display:none}
+}
+@media(max-width:560px){
+ #topic{width:36%;font-size:.8rem;padding:7px 3px}
+ #tools{gap:4px}#tools button{white-space:nowrap}
+ #scope{font-size:.9rem}
+}
+@media(max-width:410px){
+ #tools svg{display:none}#tools button{font-size:.79rem;gap:3px}
+ #topic{width:38%;font-size:.76rem}
+}
+@media(max-width:355px){
+ #tools button{font-size:.73rem}#topic{font-size:.71rem}
+}

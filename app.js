@@ -25,7 +25,7 @@ Writing:'<path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"/
 };
 const ic=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">'+shapes[name]+'</svg>';
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ic(el.dataset.i));
-let cat='Graphics',savedOnly=false,big=false,explain=false,saved=new Set(),matches=[],current=null,playlist=null,toastTimer;
+let cat='Graphics',topic='',savedOnly=false,big=false,explain=false,saved=new Set(),matches=[],current=null,playlist=null,toastTimer;
 try{saved=new Set(JSON.parse(localStorage.lmwSaved||'[]').filter(k=>words.some(w=>w.key===k)))}catch{}
 const categories=['Graphics','Games','Design','Animation','Modeling','Art','Cinematography','Worlds','Audio','Music','Writing','VC','SaaS','Enterprise'];
 const labels={Games:'Game Mechanics',Modeling:'3D Modeling',Art:'Art Direction',Worlds:'World Building',Music:'Music Production',VC:'VC Pitch'};
@@ -53,16 +53,44 @@ function msg(s,duration=2400){
  clearTimeout(toastTimer);$('#toast').textContent=s;
  toastTimer=setTimeout(()=>$('#toast').textContent='',duration);
 }
+const topicSlug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function topicsFor(c){
+ const topics=new Set();
+ for(const w of words){
+  if(w.cat===c && w.topic)topics.add(w.topic);
+  if(w.related?.[c])topics.add(w.related[c]);
+ }
+ return [...topics].sort((a,b)=>a.localeCompare(b));
+}
+function inTopic(w,c,t){
+ return t ? (w.cat===c && w.topic===t) || w.related?.[c]===t : w.cat===c || !!w.related?.[c];
+}
+function updatePicker(){
+ const picker=$('#topic');
+ picker.hidden=savedOnly;
+ if(savedOnly)return;
+ picker.replaceChildren(new Option('Topics · '+words.filter(w=>inTopic(w,cat,'')).length,''));
+ for(const t of topicsFor(cat)){
+  const count=words.filter(w=>inTopic(w,cat,t)).length;
+  picker.add(new Option(t+' ('+count+')',t));
+ }
+ picker.value=topic;
+ picker.title=topic || 'Filter '+label(cat)+' by topic';
+}
 function refresh(){
- matches=words.filter(w=>savedOnly?saved.has(w.key):cat===w.cat);
+ matches=words.filter(w=>savedOnly?saved.has(w.key):inTopic(w,cat,topic));
+ if(!savedOnly&&!topic)matches.sort((a,b)=>Number(b.cat===cat)-Number(a.cat===cat));
  $('#count').textContent=saved.size;
  $('#saved').setAttribute('aria-pressed',savedOnly);
  mode.setAttribute('aria-pressed',big);
  for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',!savedOnly&&b.dataset.cat===cat);
  $('#summary').textContent=matches.length+' terms';
- $('#tools').innerHTML='<strong>'+(savedOnly?'Saved · ':'')+matches.length+(matches.length===1?' word':' words')+'</strong><button id="dino" aria-pressed="'+explain+'" title="Explain these words"><span>🦖</span> Dinosaur mode</button><button id="allcopy" '+(!matches.length?'disabled':'')+'>'+ic('copy')+'Copy list</button>';
+ $('#tools').innerHTML='<select id="topic" aria-label="Filter by topic"></select>'+(savedOnly?'<strong>Saved · '+matches.length+'</strong>':'')+'<button id="dino" aria-pressed="'+explain+'" title="Explain these words"><span>🦖</span> Dinosaur mode</button><button id="allcopy" '+(!matches.length?'disabled':'')+'>'+ic('copy')+'Copy list</button>';
+ updatePicker();
+ $('#scope').hidden=!topic||savedOnly;
+ $('#scopeTitle').textContent=topic+' · '+matches.length+' words';
  results.classList.toggle('big',big);
- results.innerHTML=matches.map(w=>'<article class="card" data-key="'+w.key+'"><div class="wordrow"><button class="say" data-a="say" aria-label="Hear '+w.word+'"><span>'+ic('sound')+'</span></button><div class="term"><h2><button data-a="copy" title="Copy '+w.word+'">'+w.word+'</button></h2><div class="how">'+w.how+'</div></div><button class="star" data-a="save" aria-label="Save '+w.word+'" aria-pressed="'+saved.has(w.key)+'">'+ic('save')+'</button></div>'+(explain?'<div class="note"><p>'+w.meaning+'</p><p class="quip">“'+w.joke+'”</p></div>':'')+'</article>').join('')||'<div class="empty"><h2>No spells equipped.</h2><p>Bookmark a word to put it in your next monologue.</p><button class="small dark" id="reset">Back to '+label(cat)+'</button></div>';
+ results.innerHTML=matches.map(w=>'<article class="card" data-key="'+w.key+'"><div class="wordrow"><button class="say" data-a="say" aria-label="Hear '+w.word+'"><span>'+ic('sound')+'</span></button><div class="term"><h2><button data-a="copy" title="Copy '+w.word+'">'+w.word+'</button></h2><div class="how">'+w.how+'</div>'+(w.aka?'<div class="aka">'+w.aka+'</div>':'')+'</div><button class="star" data-a="save" aria-label="Save '+w.word+'" aria-pressed="'+saved.has(w.key)+'">'+ic('save')+'</button></div>'+(explain?'<div class="note"><p>'+w.meaning+'</p><p class="quip">“'+w.joke+'”</p></div>':'')+'</article>').join('')||'<div class="empty"><h2>No spells equipped.</h2><p>Bookmark a word to put it in your next monologue.</p><button class="small dark" id="reset">Back to '+label(cat)+'</button></div>';
  syncAudio();
 }
 function stop(){
@@ -113,13 +141,21 @@ async function copy(t,notice){
  msg(notice)
 }
 function go(){ $('#library').scrollIntoView({block:'start'}) }
-function select(c,only=false){stop();savedOnly=only;cat=c;refresh()}
+function select(c,only=false,t=''){stop();savedOnly=only;cat=c;topic=t;refresh()}
+function filterTopic(t){
+ select(cat,false,t);
+ history.replaceState(null,'','#'+slug(cat)+(t?'/'+topicSlug(t):''));
+ go();
+ $('#topic').focus({preventScroll:true});
+}
+$('#tools').onchange=e=>{if(e.target.id==='topic')filterTopic(e.target.value)};
+$('#clearTopic').onclick=()=>filterTopic('');
 tabs.onclick=e=>{const b=e.target.closest('button');if(b){
  const next=b.dataset.cat;
  select(next);
  history.replaceState(null,'','#'+slug(next));
 }};
-$('#saved').onclick=()=>{select(cat,!savedOnly);go()};
+$('#saved').onclick=()=>{select(cat,!savedOnly,topic);go()};
 mode.onclick=()=>{big=!big;document.body.classList.toggle('reading',big);refresh();go();msg(big?'CAPS LOCK IS A LEARNING STYLE.':'Indoor voice restored.')};
 $('#tools').onclick=e=>{
  const b=e.target.closest('button');
@@ -129,7 +165,7 @@ $('#tools').onclick=e=>{
 swarm.onclick=()=>{if(playlist){stop();return}stop();playlist={at:0};play(matches[0])};
 results.onclick=e=>{
  const button=e.target.closest('button');if(!button)return;
- if(button.id==='reset'){select(cat);return}
+ if(button.id==='reset'){select(cat,false,topic);return}
  const w=matches.find(w=>w.key===button.closest('article').dataset.key);
  if(button.dataset.a==='copy')copy(w.word,'Copied “'+w.word+'”');
  if(button.dataset.a==='say'){const again=current?.w===w;stop();if(!again)play(w)}
@@ -151,6 +187,7 @@ $('#lore').onclick=()=>{
    <a href="https://x.com/poteto/status/2132279637657235527" target="_blank" rel="noopener noreferrer"><strong aria-hidden="true">𝕏</strong> @poteto’s original tweet</a>
    <a href="https://x.com/drahirt/status/2133098505447305675" target="_blank" rel="noopener noreferrer">${ic('play')} Watch the xQc clip</a>
   </div>
+  <p>Then <a href="https://x.com/erazeclips/status/2133277421931725261" target="_blank" rel="noopener noreferrer">Asmongold got to HBAO+</a> in <a href="https://x.com/ziwenxu_/status/2132028116604178724" target="_blank" rel="noopener noreferrer">Ziwen’s game dev list</a>. We made flashcards. The final boss is a dropdown.</p>
   <p>Tap a word to copy it, the speaker to hear it, or the bookmark to build your own list.</p>
   <p><b>Dinosaur mode</b> explains things. The voices are synthetic. The other jokes are ours.</p>`;
  modal.showModal();$('.close').onclick=()=>modal.close()
@@ -161,9 +198,9 @@ document.onkeydown=e=>{
  if(e.key==='Escape')stop();
 };
 function openCategory(){
- const hash=location.hash.slice(1).toLowerCase();
+ const [hash,part]=location.hash.slice(1).toLowerCase().split('/');
  const target=categories.find(c=>slug(c)===hash||c.toLowerCase()===hash);
- select(target||'Graphics');
+ select(target||'Graphics',false,target&&part?topicsFor(target).find(t=>topicSlug(t)===part)||'':'');
  if(target)requestAnimationFrame(go);
 }
 window.addEventListener('hashchange',openCategory);
