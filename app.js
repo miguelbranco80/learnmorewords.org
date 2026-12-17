@@ -17,6 +17,7 @@ Music:'<path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.
 VC:'<path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/>',
 Graphics:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
 Games:'<path d="M8 6h8q4 0 5 6l1 4q0 6-5 1l-2-2H9l-2 2q-5 5-5-1l1-5q1-5 5-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/>',
+Software:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>',
 SaaS:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M8 9v11M5 6.5h.1"/>',
 Enterprise:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0M12 13v3"/>',
 Audio:'<path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/>',
@@ -27,10 +28,10 @@ const ic=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ic(el.dataset.i));
 let cat='Graphics',topic='',savedOnly=false,big=false,explain=false,saved=new Set(),matches=[],current=null,playlist=null,toastTimer;
 try{saved=new Set(JSON.parse(localStorage.lmwSaved||'[]').filter(k=>words.some(w=>w.key===k)))}catch{}
-const categories=['Graphics','Games','Design','Animation','Modeling','Art','Cinematography','Worlds','Audio','Music','Writing','VC','SaaS','Enterprise'];
-const labels={Games:'Game Mechanics',Modeling:'3D Modeling',Art:'Art Direction',Worlds:'World Building',Music:'Music Production',VC:'VC Pitch'};
+const categories=['Graphics','Games','Design','Animation','Modeling','Art','Cinematography','Worlds','Audio','Music','Writing','VC','Software','SaaS','Enterprise'];
+const labels={Games:'Game Mechanics',Modeling:'3D Modeling',Art:'Art Direction',Worlds:'World Building',Music:'Music Production',VC:'VC Pitch',Software:'Software Eng.'};
 const label=c=>labels[c]||c;
-const slug=c=>c==='Games'?'games':label(c).toLowerCase().replaceAll(' ','-');
+const slug=c=>c==='Software'?'software-engineering':c==='Games'?'games':label(c).toLowerCase().replaceAll(' ','-');
 const endings={
  Graphics:'The office is now 3% more reflective.',
  Cinematography:'Cut! The actor was out of focus. The catering was stunning.',
@@ -40,19 +41,21 @@ const endings={
  Worlds:'You built a continent. Everyone is jumping on the same barrel.',
  Music:'The album is finished. The file is called final_final_v38.wav.',
  VC:'Congratulations. You just raised $47 million. You still don’t have a product.',
+ Software:'It worked on your machine. We’re shipping your machine.',
  Enterprise:'Congratulations. Your pricing page now says “Contact sales.”'
 };
 const tabs=$('#tabs'),results=$('#results'),mode=$('#mode'),modal=$('#modal'),swarm=$('#swarm');
-for(let i=0;i<categories.length;i+=7){
+for(const group of [categories.slice(0,7),categories.slice(7)]){
  const row=document.createElement('div');
  row.className='tabrow';
- row.innerHTML=categories.slice(i,i+7).map(c=>'<button data-cat="'+c+'">'+ic(c)+label(c)+'</button>').join('');
+ row.innerHTML=group.map(c=>'<button data-cat="'+c+'">'+ic(c)+label(c)+'</button>').join('');
  tabs.append(row);
 }
 function msg(s,duration=2400){
  clearTimeout(toastTimer);$('#toast').textContent=s;
  toastTimer=setTimeout(()=>$('#toast').textContent='',duration);
 }
+const topicLabel=t=>t==='Git'?'The Git Thing':t;
 const topicSlug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function topicsFor(c){
  const topics=new Set();
@@ -60,7 +63,8 @@ function topicsFor(c){
   if(w.cat===c && w.topic)topics.add(w.topic);
   if(w.related?.[c])topics.add(w.related[c]);
  }
- return [...topics].sort((a,b)=>a.localeCompare(b));
+ // Keep the software topics in workflow order, from Git through release.
+ return c==='Software'?[...topics]:[...topics].sort((a,b)=>a.localeCompare(b));
 }
 function inTopic(w,c,t){
  return t ? (w.cat===c && w.topic===t) || w.related?.[c]===t : w.cat===c || !!w.related?.[c];
@@ -72,10 +76,10 @@ function updatePicker(){
  picker.replaceChildren(new Option('Topics · '+words.filter(w=>inTopic(w,cat,'')).length,''));
  for(const t of topicsFor(cat)){
   const count=words.filter(w=>inTopic(w,cat,t)).length;
-  picker.add(new Option(t+' ('+count+')',t));
+  picker.add(new Option(topicLabel(t)+' ('+count+')',t));
  }
  picker.value=topic;
- picker.title=topic || 'Filter '+label(cat)+' by topic';
+ picker.title=topicLabel(topic) || 'Filter '+label(cat)+' by topic';
 }
 function refresh(){
  matches=words.filter(w=>savedOnly?saved.has(w.key):inTopic(w,cat,topic));
@@ -88,7 +92,7 @@ function refresh(){
  $('#tools').innerHTML='<select id="topic" aria-label="Filter by topic"></select>'+(savedOnly?'<strong>Saved · '+matches.length+'</strong>':'')+'<button id="dino" aria-pressed="'+explain+'" title="Explain these words"><span>🦖</span> Dinosaur mode</button><button id="allcopy" '+(!matches.length?'disabled':'')+'>'+ic('copy')+'Copy list</button>';
  updatePicker();
  $('#scope').hidden=!topic||savedOnly;
- $('#scopeTitle').textContent=topic+' · '+matches.length+' words';
+ $('#scopeTitle').textContent=topicLabel(topic)+' · '+matches.length+' words';
  results.classList.toggle('big',big);
  results.innerHTML=matches.map(w=>'<article class="card" data-key="'+w.key+'"><div class="wordrow"><button class="say" data-a="say" aria-label="Hear '+w.word+'"><span>'+ic('sound')+'</span></button><div class="term"><h2><button data-a="copy" title="Copy '+w.word+'">'+w.word+'</button></h2><div class="how">'+w.how+'</div>'+(w.aka?'<div class="aka">'+w.aka+'</div>':'')+'</div><button class="star" data-a="save" aria-label="Save '+w.word+'" aria-pressed="'+saved.has(w.key)+'">'+ic('save')+'</button></div>'+(explain?'<div class="note"><p>'+w.meaning+'</p><p class="quip">“'+w.joke+'”</p></div>':'')+'</article>').join('')||'<div class="empty"><h2>No spells equipped.</h2><p>Bookmark a word to put it in your next monologue.</p><button class="small dark" id="reset">Back to '+label(cat)+'</button></div>';
  syncAudio();
@@ -190,7 +194,7 @@ function play(w,audio=new Audio()){
    q.at=next;
    play(matches[next],audio);
   }else{
-   if(q)msg(savedOnly?'Your monologue is ready.':endings[cat]||'Congratulations. You know all the words.',4200);
+   if(q)msg(savedOnly?'Your monologue is ready.':topic==='Git'?'Congratulations. You did the Git thing.':endings[cat]||'Congratulations. You know all the words.',4200);
    stop();
    if(q)prime(matches.slice(0,4));
   }
@@ -216,7 +220,8 @@ function go(){ $('#library').scrollIntoView({block:'start'}) }
 function select(c,only=false,t=''){stop();savedOnly=only;cat=c;topic=t;refresh()}
 function filterTopic(t){
  select(cat,false,t);
- history.replaceState(null,'','#'+slug(cat)+(t?'/'+topicSlug(t):''));
+ const route=cat==='Software'&&t==='Git'?'git':slug(cat)+(t?'/'+topicSlug(t):'');
+ history.replaceState(null,'','#'+route);
  go();
  $('#topic').focus({preventScroll:true});
 }
@@ -270,7 +275,8 @@ document.onkeydown=e=>{
  if(e.key==='Escape')stop();
 };
 function openCategory(){
- const [hash,part]=location.hash.slice(1).toLowerCase().split('/');
+ const route=location.hash.slice(1).toLowerCase();
+ const [hash,part]=(route==='git'?'software-engineering/git':route).split('/');
  const target=categories.find(c=>slug(c)===hash||c.toLowerCase()===hash);
  select(target||'Graphics',false,target&&part?topicsFor(target).find(t=>topicSlug(t)===part)||'':'');
  if(target)requestAnimationFrame(go);

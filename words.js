@@ -6664,5 +6664,545 @@ const words = [
   "tags": "",
   "key": "acceptance-criteria",
   "topic": "Prompt writing"
+ },
+ {
+  "cat": "Software",
+  "word": "Git",
+  "how": "GIT",
+  "joke": "Yes, chat. The Git thing.",
+  "meaning": "A version control tool that tracks project history and helps people combine changes. Hard G, rhymes with bit.",
+  "key": "git",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "GitHub",
+  "how": "GIT-hub",
+  "joke": "Git lives on your machine. GitHub is where people see your commit messages.",
+  "meaning": "A website for hosting Git repositories, reviewing changes and collaborating on projects.",
+  "key": "github",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Repository",
+  "how": "rih-PAH-zih-tor-ee",
+  "joke": "A folder that remembers what you did.",
+  "meaning": "A project’s tracked files and history, usually called a repo.",
+  "key": "repository",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Clone",
+  "how": "KLOHN",
+  "joke": "Now there are two of them.",
+  "meaning": "Make a local copy of a repository so you can work on it.",
+  "key": "clone",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Branch",
+  "how": "BRANCH",
+  "joke": "I’ll be back in five minutes, said the branch in 2019.",
+  "meaning": "A named line of work where you can make changes independently. The main branch is often called main.",
+  "key": "branch",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Git status",
+  "how": "git STAT-uhs",
+  "joke": "Read this before announcing that Git deleted everything.",
+  "meaning": "See which branch you’re on and which files are changed, staged or untracked.",
+  "key": "git-status",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Diff",
+  "how": "DIF",
+  "joke": "One typo fixed. Why is the whole file green?",
+  "meaning": "A comparison showing what changed between two versions. Plain git diff shows unstaged edits to tracked files.",
+  "key": "diff",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Git add",
+  "how": "git AD",
+  "joke": "Put it in the cart.",
+  "meaning": "Stage the current changes you want in your next commit. Later edits need staging again.",
+  "key": "git-add",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Commit",
+  "how": "kuh-MIT",
+  "joke": "The message says “final fix.” The next one says “actually.”",
+  "meaning": "Record the staged snapshot and a message in your local history. You can push it later.",
+  "key": "commit",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Push",
+  "how": "PUSH",
+  "joke": "Everyone can see “actually” now.",
+  "meaning": "Send your local commits to a remote repository so others can get them.",
+  "key": "push",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Pull request",
+  "how": "PULL rih-KWEST",
+  "joke": "Tiny change. 84 files. Take your time.",
+  "meaning": "Propose merging changes from one branch into another. A PR gives people a place to review the diff.",
+  "key": "pull-request",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Code review",
+  "how": "KOHD rih-VYOO",
+  "joke": "Looks good to me, says the author’s second account.",
+  "meaning": "Read a proposed change to catch mistakes and check whether the next person can understand it.",
+  "key": "code-review",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Merge",
+  "how": "MERJ",
+  "joke": "The branches are moving in together.",
+  "meaning": "Bring changes from another branch into the current one, combining their histories.",
+  "key": "merge",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Merge conflict",
+  "how": "MERJ KAHN-flikt",
+  "joke": "Two people fixed the same typo differently.",
+  "meaning": "Git can’t reconcile competing edits automatically. Choose the intended result and mark it resolved.",
+  "key": "merge-conflict",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Remote",
+  "how": "rih-MOHT",
+  "joke": "Where the code goes when you hit push.",
+  "meaning": "A named connection to another repository. Git usually calls the one you cloned from origin.",
+  "key": "remote",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Fetch",
+  "how": "FECH",
+  "joke": "Read the group chat without replying.",
+  "meaning": "Download changes from a remote while leaving your current branch alone.",
+  "key": "fetch",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Pull",
+  "how": "PULL",
+  "joke": "The group chat has entered your living room.",
+  "meaning": "Fetch changes and integrate them into your current branch, for example by merging or rebasing.",
+  "key": "pull",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Fork",
+  "how": "FORK",
+  "joke": "I can fix this. New project created.",
+  "meaning": "Make your own linked copy of someone’s repository on a hosting service so you can develop it independently.",
+  "key": "fork",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Stash",
+  "how": "STASH",
+  "joke": "A drawer full of half a login page.",
+  "meaning": "Set local changes aside temporarily so you can switch tasks and bring them back later.",
+  "key": "stash",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Rebase",
+  "how": "ree-BAYS",
+  "joke": "The same decisions, now with a revised timeline.",
+  "meaning": "Replay commits on a different starting point. The replayed commits get new identities.",
+  "key": "rebase",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Cherry-pick",
+  "how": "CHEH-ree PIK",
+  "joke": "I’ll take the fix. You can keep the redesign.",
+  "meaning": "Apply the change from one particular commit to your current branch.",
+  "key": "cherry-pick",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Squash",
+  "how": "SKWAHSH",
+  "joke": "We lost fourteen chapters of “why is this still red.”",
+  "meaning": "Combine multiple commits into one before sharing or merging them.",
+  "key": "squash",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Revert",
+  "how": "rih-VERT",
+  "joke": "An apology with a timestamp.",
+  "meaning": "Create a new commit that undoes the changes from an earlier one.",
+  "key": "revert",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Git blame",
+  "how": "git BLAYM",
+  "joke": "Oh. It was me.",
+  "meaning": "See which commit last changed each line of a file. Useful for finding the context behind an odd decision.",
+  "key": "git-blame",
+  "topic": "Git"
+ },
+ {
+  "cat": "Software",
+  "word": "Terminal",
+  "how": "TER-mih-nuhl",
+  "joke": "Black rectangle. Incredible power. No tutorial.",
+  "meaning": "A text window where you can run commands and see their output.",
+  "key": "terminal",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Shell",
+  "how": "SHEL",
+  "joke": "The little guy inside the rectangle.",
+  "meaning": "The program that reads your commands and runs them. Bash and Zsh are shells.",
+  "key": "shell",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "CLI",
+  "how": "see el EYE",
+  "joke": "Buttons, but you have to spell them.",
+  "meaning": "A command-line interface lets you control a tool by typing commands and options.",
+  "key": "cli",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Working directory",
+  "how": "WER-king dih-REK-tuh-ree",
+  "joke": "Right command. Wrong universe.",
+  "meaning": "The folder a command uses as its starting point for relative paths.",
+  "key": "working-directory",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Environment variable",
+  "how": "en-VY-ruhn-muhnt VAIR-ee-uh-buhl",
+  "joke": "It works on my machine because my machine knows something.",
+  "meaning": "A named setting a process can read from its environment, such as the port to listen on.",
+  "key": "environment-variable",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Dependency",
+  "how": "dih-PEN-duhn-see",
+  "joke": "We installed a calendar. It brought 412 friends.",
+  "meaning": "A library or other component your software needs to work.",
+  "key": "dependency",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Package manager",
+  "how": "PAK-ij MAN-ih-jer",
+  "joke": "Somebody has to seat the 412 friends.",
+  "meaning": "A tool that installs and updates packages and resolves what they depend on.",
+  "key": "package-manager",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Lockfile",
+  "how": "LOK-fyle",
+  "joke": "The guest list is final.",
+  "meaning": "A record of the dependency versions selected for a project so another install can reproduce them.",
+  "key": "lockfile",
+  "topic": "Terminal & tools"
+ },
+ {
+  "cat": "Software",
+  "word": "Variable",
+  "how": "VAIR-ee-uh-buhl",
+  "joke": "We named it temp in March.",
+  "meaning": "A name you use to refer to a value in your program.",
+  "key": "variable",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Function",
+  "how": "FUNGK-shuhn",
+  "joke": "It has one job. It is 900 lines long.",
+  "meaning": "A reusable piece of code you call to perform a task, often with inputs and a return value.",
+  "key": "function",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "API",
+  "how": "ay pee EYE",
+  "joke": "You order from the menu. The kitchen is on fire privately.",
+  "meaning": "An application programming interface defines how one piece of software can ask another to do something.",
+  "key": "api",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Endpoint",
+  "how": "END-poynt",
+  "joke": "The address of the button behind the button.",
+  "meaning": "A specific place to call an API, such as the route for fetching a user’s profile.",
+  "key": "endpoint",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Frontend",
+  "how": "FRUNT-end",
+  "joke": "The button is purple now.",
+  "meaning": "The part of an app people see and interact with, often running in their browser.",
+  "key": "frontend",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Backend",
+  "how": "BAK-end",
+  "joke": "The purple button still does nothing.",
+  "meaning": "The part behind the interface that handles business rules, data and requests.",
+  "key": "backend",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Database",
+  "how": "DAY-tuh-bays",
+  "joke": "The spreadsheet hired a bouncer.",
+  "meaning": "An organized collection of data you can store, query and update.",
+  "key": "database",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Refactoring",
+  "how": "ree-FAK-ter-ing",
+  "joke": "I cleaned my room. Everything is in a different drawer.",
+  "meaning": "Change how code is organized while keeping its observable behavior the same.",
+  "key": "refactoring",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Technical debt",
+  "how": "TEK-nih-kuhl DET",
+  "joke": "Remember temp? It runs payroll.",
+  "meaning": "The extra work future changes cost because of earlier design or implementation choices.",
+  "key": "technical-debt",
+  "topic": "Code & architecture"
+ },
+ {
+  "cat": "Software",
+  "word": "Bug",
+  "how": "BUG",
+  "joke": "That’s a feature with a witness.",
+  "meaning": "A defect that makes software behave differently from what was intended.",
+  "key": "bug",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Reproduction steps",
+  "how": "ree-pruh-DUK-shuhn STEPS",
+  "joke": "“It broke” was a strong opening.",
+  "meaning": "The precise sequence someone else can follow to trigger the same problem.",
+  "key": "reproduction-steps",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Stack trace",
+  "how": "STAK TRAYS",
+  "joke": "Credits for the crash.",
+  "meaning": "A list of the calls that led to a particular point in the program, often an error.",
+  "key": "stack-trace",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Breakpoint",
+  "how": "BRAYK-poynt",
+  "joke": "Freeze. What is temp right now?",
+  "meaning": "Tell a debugger to pause at a chosen line so you can inspect the program’s state.",
+  "key": "breakpoint",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Race condition",
+  "how": "RAYS kuhn-DISH-uhn",
+  "joke": "It works whenever I slow down to look at it.",
+  "meaning": "A timing bug where the result depends on which operation gets there first.",
+  "key": "race-condition",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Memory leak",
+  "how": "MEM-uh-ree LEEK",
+  "joke": "One tab has eaten the laptop.",
+  "meaning": "The program keeps holding memory it no longer needs, often using more and more over time.",
+  "key": "memory-leak",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Off-by-one error",
+  "how": "off by WUN AIR-er",
+  "joke": "There are two hard problems. Naming, caching, and this.",
+  "meaning": "A loop or boundary includes one item too many or too few.",
+  "key": "off-by-one-error",
+  "topic": "Debugging"
+ },
+ {
+  "cat": "Software",
+  "word": "Unit test",
+  "how": "YOO-nit TEST",
+  "joke": "The door handle works perfectly in a vacuum.",
+  "meaning": "Check one small piece of behavior in isolation.",
+  "key": "unit-test",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "Integration test",
+  "how": "in-tuh-GRAY-shuhn TEST",
+  "joke": "The handle is on the wrong side of the door.",
+  "meaning": "Check that multiple parts work together across their boundaries.",
+  "key": "integration-test",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "End-to-end test",
+  "how": "END tuh END TEST",
+  "joke": "We made it through the door. There is no floor.",
+  "meaning": "Run a complete user journey through the system, such as ordering an item and seeing the receipt.",
+  "key": "end-to-end-test",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "Regression",
+  "how": "rih-GRESH-uhn",
+  "joke": "Somehow the old bug returned.",
+  "meaning": "A change breaks behavior that previously worked.",
+  "key": "regression",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "Flaky test",
+  "how": "FLAY-kee TEST",
+  "joke": "We fixed it by running it again.",
+  "meaning": "A test that sometimes passes and sometimes fails with the same code and inputs.",
+  "key": "flaky-test",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "Edge case",
+  "how": "EJ KAYS",
+  "joke": "A user named Null would like a word.",
+  "meaning": "An unusual input or boundary condition that exercises behavior the happy path misses.",
+  "key": "edge-case",
+  "topic": "Testing"
+ },
+ {
+  "cat": "Software",
+  "word": "Build",
+  "how": "BILD",
+  "joke": "Congratulations. You have made a slightly larger folder.",
+  "meaning": "Turn source files into an artifact you can run or distribute.",
+  "key": "build",
+  "topic": "Build & release"
+ },
+ {
+  "cat": "Software",
+  "word": "CI/CD",
+  "how": "see eye see DEE",
+  "joke": "My typo is available worldwide.",
+  "meaning": "Continuous integration checks changes automatically. Continuous delivery keeps them ready for release, and continuous deployment releases passing changes automatically.",
+  "key": "ci-cd",
+  "topic": "Build & release"
+ },
+ {
+  "cat": "Software",
+  "word": "Staging",
+  "how": "STAY-jing",
+  "joke": "The dress rehearsal had three users and a fake credit card.",
+  "meaning": "A production-like environment for trying a release before real users get it.",
+  "key": "staging",
+  "topic": "Build & release"
+ },
+ {
+  "cat": "Software",
+  "word": "Production",
+  "how": "pruh-DUK-shuhn",
+  "joke": "The dress rehearsal has ended.",
+  "meaning": "The live environment real users depend on.",
+  "key": "production",
+  "topic": "Build & release"
+ },
+ {
+  "cat": "Software",
+  "word": "Deploy",
+  "how": "dih-PLOY",
+  "joke": "Ah. That button was connected.",
+  "meaning": "Install or publish a build to an environment where it can run. Pushing code only deploys it if automation is set up to do that.",
+  "key": "deploy",
+  "topic": "Build & release"
+ },
+ {
+  "cat": "Software",
+  "word": "Rollback",
+  "how": "ROHL-bak",
+  "joke": "We have shipped yesterday.",
+  "meaning": "Return a running system to a previous version when a release goes wrong.",
+  "key": "rollback",
+  "topic": "Build & release"
  }
 ];

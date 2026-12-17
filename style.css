@@ -141,8 +141,7 @@ body:has(dialog[open]){overflow:hidden}
  #tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}
  .tabrow{display:contents}
  #tabs button{grid-column:span 3;gap:5px;min-height:37px}
- #tabs button[data-cat=Modeling],#tabs button[data-cat=Art],#tabs button[data-cat=Cinematography],
- #tabs button[data-cat=Worlds],#tabs button[data-cat=Audio],#tabs button[data-cat=Music]{grid-column:span 4}
+ #tabs button[data-cat=Modeling],#tabs button[data-cat=Art],#tabs button[data-cat=Cinematography]{grid-column:span 4}
  .controls{flex-direction:column;align-items:stretch;gap:16px;padding:16px 0}
  #tools{justify-content:space-between;gap:10px}
  .playback{justify-content:space-between;order:-1;gap:14px}
@@ -170,8 +169,11 @@ body:has(dialog[open]){overflow:hidden}
  #speed{min-width:40px;font-size:.89rem}.push{padding:0 5px;font-size:.88rem;gap:4px}
  #tabs{gap:6px}#tabs button{font-size:clamp(.78rem,3.4vw,.91rem);padding:5px 1px;gap:4px;min-height:35px}#tabs button svg{width:15px;height:15px}
  #tabs button[data-cat]{grid-column:span 4}
- #tabs button[data-cat=Graphics],#tabs button[data-cat=Design],#tabs button[data-cat=Audio],#tabs button[data-cat=Writing]{grid-column:span 3}
- #tabs button[data-cat=Games],#tabs button[data-cat=Cinematography],#tabs button[data-cat=Worlds],#tabs button[data-cat=Music]{grid-column:span 6}
+ #tabs button[data-cat=Graphics],#tabs button[data-cat=Design],#tabs button[data-cat=Writing]{grid-column:span 3}
+ #tabs button[data-cat=Games],#tabs button[data-cat=Music]{grid-column:span 6}
+ #tabs button[data-cat=Cinematography],#tabs button[data-cat=Worlds],#tabs button[data-cat=Software]{grid-column:span 5}
+ #tabs button[data-cat=VC],#tabs button[data-cat=SaaS]{grid-column:span 3}
+ #tabs button[data-cat=Audio]{grid-column:span 2}
  #tools button,#tools strong{font-size:.86rem}#dino span{font-size:1rem}
  #results{grid-template-columns:1fr;gap:12px}.wordrow{gap:12px}.term h2{font-size:1.23rem}.how{font-size:.91rem}.card{padding:15px}
  .big .card{padding:18px 14px}.big .term h2 button{font-size:clamp(1.8rem,7.7vw,3rem);overflow-wrap:anywhere}.big .wordrow{gap:10px;align-items:flex-start}.big .say span{padding:7px;margin:0}.big .say svg{width:21px;height:21px}.big .how{font-size:1.16rem;margin-top:6px}.big .star{width:26px;margin-top:0}.big .star svg{width:21px;height:21px}
@@ -247,4 +249,11 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:355px){
  #tools button{font-size:.73rem}#topic{font-size:.71rem}
+}
+@media(min-width:961px) and (max-width:1050px){
+ #tabs button{font-size:.84rem;gap:4px;padding-inline:4px}
+ #tabs button svg{width:16px}
+}
+@media(min-width:1121px) and (max-width:1240px){
+ #tabs button{padding-inline:6px;gap:5px;font-size:.89rem}
 }
