@@ -92,9 +92,14 @@ function refresh(){
  results.classList.toggle('big',big);
  results.innerHTML=matches.map(w=>'<article class="card" data-key="'+w.key+'"><div class="wordrow"><button class="say" data-a="say" aria-label="Hear '+w.word+'"><span>'+ic('sound')+'</span></button><div class="term"><h2><button data-a="copy" title="Copy '+w.word+'">'+w.word+'</button></h2><div class="how">'+w.how+'</div>'+(w.aka?'<div class="aka">'+w.aka+'</div>':'')+'</div><button class="star" data-a="save" aria-label="Save '+w.word+'" aria-pressed="'+saved.has(w.key)+'">'+ic('save')+'</button></div>'+(explain?'<div class="note"><p>'+w.meaning+'</p><p class="quip">“'+w.joke+'”</p></div>':'')+'</article>').join('')||'<div class="empty"><h2>No spells equipped.</h2><p>Bookmark a word to put it in your next monologue.</p><button class="small dark" id="reset">Back to '+label(cat)+'</button></div>';
  syncAudio();
+ if(!current)prime(matches.slice(0,4));
 }
 function stop(){
- if(current){current.audio.onended=null;current.audio.onerror=null;current.audio.pause()}
+ if(playlist)cancelAnimationFrame(playlist.frame);
+ if(current){
+  current.audio.onended=null;current.audio.onerror=null;current.audio.pause();
+  if(current.url)URL.revokeObjectURL(current.url);
+ }
  current=null;playlist=null;syncAudio();
 }
 function syncAudio(){
@@ -113,23 +118,90 @@ let rate=1;
 const rates=[0.75,1,1.5,2,3];
 $('#speed').onclick=()=>{
  rate=rates[(rates.indexOf(rate)+1)%rates.length];
- if(current)current.audio.playbackRate=rate;
+ if(current)current.audio.defaultPlaybackRate=current.audio.playbackRate=rate;
  $('#speed').textContent=rate===3?'xQc':rate+'×';
  $('#speed').setAttribute('aria-label','Playback speed, '+rate+' times');
  msg(({0.75:'Dictionary pace.',1:'Normal human.',1.5:'Late for standup.',2:'The GPU is sweating.',3:'xQc speed. Vowels are optional.'})[rate]);
 };
+function audioSource(w){
+ if(typeof sounds!=='undefined')return sounds[w.key];
+ return 'audio/'+w.key+'.mp3?v=2';
+}
+// The recordings are headerless 24 kHz mono, 80 kbps CBR MP3 frames.
+// Join buffered clips so the mobile player doesn't restart after each word.
+const bytesPerSecond=80000/8;
+const buffered=new Map();
+function prime(upcoming){
+ for(const key of buffered.keys()){
+  if(!upcoming.some(w=>w.key===key))buffered.delete(key);
+ }
+ for(const w of upcoming){
+  if(buffered.has(w.key))continue;
+  const entry={};
+  buffered.set(w.key,entry);
+  if(typeof sounds!=='undefined'){
+   const data=audioSource(w).split(',')[1];
+   entry.bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+  }else if(location.protocol!=='file:'){
+   fetch(audioSource(w)).then(async r=>{
+    if(!r.ok)return;
+    const bytes=new Uint8Array(await r.arrayBuffer());
+    if(bytes.length && bytes.length%240===0 && bytes[0]===255 && bytes[1]===243 && bytes[2]===148)entry.bytes=bytes;
+   }).catch(()=>{}); // Slow or failed fetches fall back to direct playback.
+  }
+ }
+}
 function play(w,audio=new Audio()){
- audio.src='audio/'+w.key+'.mp3';
- audio.playbackRate=rate;current={audio,w};syncAudio();
+ const q=playlist,parts=[],ends=[];
+ let next=q?.at||0,seconds=0;
+ if(q){
+  while(next<matches.length){
+   const part=buffered.get(matches[next].key)?.bytes;
+   if(!part)break;
+   parts.push(part);
+   seconds+=part.length/bytesPerSecond;
+   ends.push(seconds);
+   next++;
+  }
+  if(!parts.length)next++;
+ }
+ const url=parts.length?URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'})):null;
+ const item=current={audio,w,url};
+ audio.defaultPlaybackRate=rate;
+ audio.src=url||audioSource(w);
+ audio.playbackRate=rate;
+ syncAudio();
+ // Follow the media clock so speed changes never desync the highlighted card.
+ let index=0;
+ function follow(){
+  if(current!==item)return;
+  while(index<ends.length-1 && audio.currentTime>=ends[index]){
+   index++;
+   item.w=matches[++q.at];
+   syncAudio();
+  }
+  if(index<ends.length-1)q.frame=requestAnimationFrame(follow);
+ }
  audio.onended=()=>{
-  if(playlist&&++playlist.at<matches.length)play(matches[playlist.at],audio);
-  else {
-   if(playlist)msg(savedOnly?'Your monologue is ready.':endings[cat]||'Congratulations. You know all the words.',4200);
+  if(current!==item)return;
+  if(q&&next<matches.length){
+   cancelAnimationFrame(q.frame);
+   if(url)URL.revokeObjectURL(url);
+   q.at=next;
+   play(matches[next],audio);
+  }else{
+   if(q)msg(savedOnly?'Your monologue is ready.':endings[cat]||'Congratulations. You know all the words.',4200);
    stop();
+   if(q)prime(matches.slice(0,4));
   }
  };
- const fail=()=>{if(current?.audio===audio){stop();msg('Audio unavailable. Try the pronunciation below the word.')}};
- audio.onerror=fail;audio.play().catch(fail);
+ const fail=()=>{if(current===item){stop();msg('Audio unavailable. Try the pronunciation below the word.')}};
+ audio.onerror=fail;
+ audio.play().catch(fail);
+ if(q){
+  follow();
+  prime(matches.slice(next,next+12));
+ }
 }
 async function copy(t,notice){
  try{await navigator.clipboard.writeText(t)}
@@ -162,7 +234,7 @@ $('#tools').onclick=e=>{
  if(b?.id==='dino'){explain=!explain;refresh();$('#dino').focus({preventScroll:true})}
  if(b?.id==='allcopy')copy(matches.map(w=>w.word).join(', '),!savedOnly&&cat==='Enterprise'?'Copied. Procurement has 347 follow-up questions.':!savedOnly&&cat==='VC'?'Copied. Please attach a hockey stick chart.':'Copied '+matches.length+' words. Good luck, GPU.');
 };
-swarm.onclick=()=>{if(playlist){stop();return}stop();playlist={at:0};play(matches[0])};
+swarm.onclick=()=>{if(playlist){stop();prime(matches.slice(0,4));return}stop();playlist={at:0,frame:0};play(matches[0])};
 results.onclick=e=>{
  const button=e.target.closest('button');if(!button)return;
  if(button.id==='reset'){select(cat,false,topic);return}
